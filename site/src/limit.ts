@@ -15,7 +15,7 @@ export function limiter(burst: number, every: number, now: () => number = () => 
 /**
  * Limits how fast each button can be pressed and each download started. A person never reaches the limits;
  * a stuck key or a script that clicks in a loop does, and the extra clicks are dropped before any component
- * sees them. This protects the visitor's browser. It cannot protect a server: the site has none.
+ * sees them. This protects the visitor's browser. The server has limits of its own (worker/limits.js).
  */
 export function limitClicks() {
   const limits = new WeakMap<Element, () => boolean>();

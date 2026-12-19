@@ -460,7 +460,14 @@ svg {
     }
 
     .download {
+      flex-direction: row;
+      align-items: stretch;
+      gap: var(--space-9);
       padding-bottom: var(--space-9);
+    }
+
+    .get {
+      justify-content: center;
     }
 
     .progress {
@@ -949,31 +956,43 @@ svg {
 
 /* ---------- Download ---------- */
 
+/* The downloads on the left, the feedback form on the right. Without the form (no server), the downloads
+   are centered alone. */
+.get {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+  width: min(700px, 100%);
+  min-width: 0;
+}
+
 /* The two buttons are the section: no cards around them, and nothing near them as large. */
 .downloads {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
+  align-items: center;
   gap: var(--space-5);
   width: 100%;
 }
 
 .download-option {
   display: flex;
-  flex: 0 1 620px;
   flex-direction: column;
   align-items: center;
-  gap: var(--space-5);
+  gap: var(--space-4);
+  width: 100%;
 }
 
 .download-option p {
-  max-width: 440px;
+  max-width: 620px;
   text-wrap: balance;
   color: var(--text-secondary);
   font-size: var(--font-size-title);
   line-height: 1.35;
 }
 
-.download > .caption {
+.get > .caption {
   font-size: var(--font-size-subtitle);
 }
 
@@ -981,7 +1000,7 @@ svg {
   flex-direction: column;
   gap: var(--space-3);
   width: 100%;
-  height: 168px;
+  height: 144px;
   padding: 0 var(--space-5);
 }
 
@@ -993,6 +1012,276 @@ svg {
 .cta-detail {
   font-size: var(--font-size-title);
   opacity: 0.7;
+}
+
+/* ---------- Feedback ---------- */
+
+.feedback {
+  display: grid;
+  width: min(640px, 100%);
+  padding: var(--space-6);
+  border-radius: var(--radius-xl);
+  background: var(--bg-surface);
+  text-align: left;
+}
+
+.feedback[hidden],
+.files[hidden] {
+  display: none;
+}
+
+/* The form and the thanks share one cell, so the card keeps its size. */
+.feedback form,
+.feedback-sent {
+  grid-area: 1 / 1;
+  min-width: 0;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.feedback form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.feedback-sent {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  outline: none;
+}
+
+.feedback-sent p {
+  margin-bottom: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--font-size-title);
+}
+
+.feedback:not([data-sent]) .feedback-sent,
+.feedback[data-sent] form {
+  opacity: 0;
+}
+
+.feedback .pill:not(.primary) {
+  --fill: var(--bg-raised);
+}
+
+.kinds {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.kind {
+  position: relative;
+  cursor: pointer;
+}
+
+.kind input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.kind span {
+  display: grid;
+  place-items: center;
+  height: 48px;
+  border-radius: var(--radius-full);
+  background: var(--bg-raised);
+  font-size: 16px;
+  font-weight: var(--font-weight-medium);
+  transition:
+    background-color 120ms var(--ease-out),
+    color 120ms var(--ease-out),
+    transform 520ms var(--spring);
+}
+
+@media (hover: hover) {
+  .kind:hover span {
+    background: color-mix(in srgb, var(--bg-raised), var(--text-primary) var(--state-hover));
+  }
+}
+
+.kind:active span {
+  transform: scale(0.96, 0.88);
+  transition-duration: 120ms, 120ms, 90ms;
+}
+
+.kind input:checked + span {
+  background: var(--action-bg);
+  color: var(--action-text);
+}
+
+.kind input:focus-visible + span {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+/* The message is the card: one large box that also holds the files. */
+.composer {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  cursor: text;
+}
+
+.composer:has(textarea:focus-visible),
+.composer.drop {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+}
+
+.composer textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 240px;
+  padding: var(--space-4) var(--space-4) var(--space-2);
+  border: 0;
+  background: none;
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--font-size-title);
+  line-height: 1.4;
+  resize: none;
+  outline: none;
+}
+
+.feedback ::placeholder {
+  color: var(--text-secondary);
+  opacity: 1;
+}
+
+.files {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  max-height: 96px;
+  margin: 0;
+  padding: var(--space-2) var(--space-3) 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.files li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  max-width: 100%;
+  height: 40px;
+  padding-left: var(--space-3);
+  border-radius: var(--radius-md);
+  background: var(--bg-surface);
+  font-size: var(--font-size-subtitle);
+}
+
+.files span {
+  max-width: 200px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.files small {
+  color: var(--text-secondary);
+  font-size: var(--font-size-body);
+  white-space: nowrap;
+}
+
+.files button {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: none;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.files button:hover {
+  color: var(--text-primary);
+}
+
+.files svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+
+.composer-bar {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  color: var(--text-secondary);
+  font-size: var(--font-size-subtitle);
+  cursor: default;
+}
+
+.feedback .pill.attach:not(.primary) {
+  --fill: var(--bg-surface);
+  gap: var(--space-2);
+  height: 44px;
+  font-size: var(--font-size-subtitle);
+}
+
+.feedback-end {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.field {
+  flex: 1;
+  min-width: 0;
+}
+
+.field span {
+  display: block;
+  margin-bottom: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--font-size-subtitle);
+}
+
+.field input {
+  width: 100%;
+  height: 64px;
+  padding: 0 var(--space-4);
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--bg-raised);
+  color: var(--text-primary);
+  font: inherit;
+  font-size: var(--font-size-title);
+}
+
+.feedback-end .pill {
+  min-width: 144px;
+}
+
+.feedback-end .pill[aria-disabled] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* One line is always kept for it, so a message does not move the form. */
+.feedback-note {
+  min-height: 1.4em;
+  font-size: var(--font-size-subtitle);
+  line-height: 1.4;
 }
 
 /* ---------- Footer ---------- */
@@ -1097,16 +1386,6 @@ body.legal .footer {
     grid-template-columns: repeat(2, minmax(0, 384px));
   }
 
-  .downloads {
-    flex-direction: column;
-    align-items: center;
-  }
-
-  .download-option {
-    flex: none;
-    width: min(620px, 100%);
-  }
-
   .demo {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1125,7 +1404,8 @@ body.legal .footer {
     font-size: var(--font-size-caption);
   }
 
-  .spots {
+  .spots,
+  .kinds {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
@@ -1164,7 +1444,8 @@ body.legal .footer {
     letter-spacing: -3.08px;
   }
 
-  .demo-card {
+  .demo-card,
+  .feedback {
     padding: var(--space-4);
   }
 
