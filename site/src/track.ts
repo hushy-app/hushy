@@ -86,6 +86,9 @@ export function track(): Rail {
     "wheel",
     (event) => {
       if (!horizontal() || event.ctrlKey || event.deltaY === 0 || Math.abs(event.deltaX) > Math.abs(event.deltaY)) return;
+      // A long message scrolls in its own box, until its end.
+      const box = event.target instanceof HTMLTextAreaElement ? event.target : null;
+      if (box && (event.deltaY < 0 ? box.scrollTop > 0 : box.scrollTop + box.clientHeight < box.scrollHeight - 1)) return;
       event.preventDefault();
       if (!raf) target = scrollY;
       glideTo(target + event.deltaY * (event.deltaMode === 1 ? 32 : 1));

@@ -1,16 +1,32 @@
-# The website's shared counter. Deploy from this folder:  npx wrangler deploy
+# The website's server: the shared counter and the feedback form. Deploy from this folder:  npx wrangler deploy
+#
+# The feedback form sends email through Resend (resend.com). It needs two secrets, set one time from this folder:
+#   npx wrangler secret put RESEND_API_KEY   an API key with "Sending access"
+#   npx wrangler secret put FEEDBACK_TO      the address that gets the feedback
+# Without a domain of its own in Resend, FEEDBACK_TO must be the address of the Resend account.
 name = "hushy-counter"
 main = "counter.js"
 compatibility_date = "2026-06-01"
+compatibility_flags = ["nodejs_compat"] # Buffer, for the attachments
 
 [vars]
 # Only pages from these addresses may read or add to the count in a browser. Separate with commas.
 ALLOWED_ORIGINS = "https://hushy-app.github.io"
+# The sender of the feedback emails. onboarding@resend.dev works without a domain.
+FEEDBACK_FROM = "Hushy feedback <onboarding@resend.dev>"
 
 [[durable_objects.bindings]]
 name = "COUNTER"
 class_name = "Counter"
 
+[[durable_objects.bindings]]
+name = "FEEDBACK"
+class_name = "Feedback"
+
 [[migrations]]
 tag = "v1"
 new_sqlite_classes = ["Counter"]
+
+[[migrations]]
+tag = "v2"
+new_sqlite_classes = ["Feedback"]

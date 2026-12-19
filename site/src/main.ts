@@ -11,6 +11,7 @@ import { lotties } from "./lotties";
 import { how } from "./how";
 import { demo } from "./demo";
 import { downloads } from "./downloads";
+import { feedback } from "./feedback";
 import { hero } from "./hero";
 import { reveal } from "./reveal";
 
@@ -44,3 +45,4 @@ lotties();
 how(rail);
 demo();
 downloads();
+feedback();

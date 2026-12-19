@@ -176,27 +176,65 @@
 
             <section class="panel" id="download" aria-labelledby="download-title">
               <div class="panel-inner download">
-                <div class="heading" data-reveal>
-                  <h2 id="download-title" class="type-hero-sm">Try Hushy for free</h2>
-                  <p class="lede">Open source. MIT licence. No account.</p>
-                </div>
-                <div class="downloads">
-                  <div class="download-option" data-reveal>
-                    <a class="pill primary cta" href="https://github.com/hushy-app/hushy/releases" data-os="windows" data-download="windows">
-                      <span class="cta-title">Download for Windows</span>
-                      <span class="cta-detail">Windows 11 · x64</span>
-                    </a>
-                    <p>Windows shows a warning. Select More info, then Run anyway.</p>
+                <div class="get">
+                  <div class="heading" data-reveal>
+                    <h2 id="download-title" class="type-hero-sm">Try Hushy for free</h2>
+                    <p class="lede">Open source. MIT licence. No account.</p>
                   </div>
-                  <div class="download-option" data-reveal>
-                    <a class="pill cta" href="https://github.com/hushy-app/hushy/releases" data-os="macos" data-download="macos">
-                      <span class="cta-title">Download for macOS</span>
-                      <span class="cta-detail">Apple silicon</span>
-                    </a>
-                    <p>macOS shows a warning. Select Open Anyway in Privacy &amp; Security.</p>
+                  <div class="downloads">
+                    <div class="download-option" data-reveal>
+                      <a class="pill primary cta" href="https://github.com/hushy-app/hushy/releases" data-os="windows" data-download="windows">
+                        <span class="cta-title">Download for Windows</span>
+                        <span class="cta-detail">Windows 11 · x64</span>
+                      </a>
+                      <p>Windows shows a warning. Select More info, then Run anyway.</p>
+                    </div>
+                    <div class="download-option" data-reveal>
+                      <a class="pill cta" href="https://github.com/hushy-app/hushy/releases" data-os="macos" data-download="macos">
+                        <span class="cta-title">Download for macOS</span>
+                        <span class="cta-detail">Apple silicon</span>
+                      </a>
+                      <p>macOS shows a warning. Select Open Anyway in Privacy &amp; Security.</p>
+                    </div>
                   </div>
+                  <p class="caption" data-reveal>Builds are not signed yet. Check the SHA256 on the <a href="https://github.com/hushy-app/hushy/releases" rel="noopener">release page</a>.</p>
                 </div>
-                <p class="caption" data-reveal>Builds are not signed yet. Check the SHA256 on the <a href="https://github.com/hushy-app/hushy/releases" rel="noopener">release page</a>.</p>
+                <section class="feedback" id="feedback" aria-labelledby="feedback-title" data-reveal hidden>
+                  <form novalidate>
+                    <h3 id="feedback-title" class="type-headline">Send feedback</h3>
+                    <div class="kinds" role="radiogroup" aria-label="Kind of feedback">
+                      <label class="kind"><input type="radio" name="kind" value="bug" checked /><span>Bug</span></label>
+                      <label class="kind"><input type="radio" name="kind" value="suggestion" /><span>Suggestion</span></label>
+                      <label class="kind"><input type="radio" name="kind" value="question" /><span>Question</span></label>
+                      <label class="kind"><input type="radio" name="kind" value="other" /><span>Other</span></label>
+                    </div>
+                    <div class="composer">
+                      <textarea name="message" maxlength="5000" required aria-labelledby="feedback-title" aria-describedby="feedback-note" placeholder="What happened? What did you expect?"></textarea>
+                      <ul class="files" aria-label="Attached files" hidden></ul>
+                      <div class="composer-bar">
+                        <button type="button" class="pill attach">
+                          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m16 6-8.414 8.586a2 2 0 0 0 2.829 2.829l8.414-8.586a4 4 0 1 0-5.657-5.657l-8.379 8.551a6 6 0 1 0 8.485 8.485l8.379-8.551"/></svg>
+                          Attach files
+                        </button>
+                        <span>5 files, 10 MB in total</span>
+                        <input type="file" multiple hidden accept=".png,.jpg,.jpeg,.gif,.webp,.heic,.mp4,.mov,.webm,.wav,.mp3,.m4a,.txt,.log,.json,.pdf,.zip" />
+                      </div>
+                    </div>
+                    <div class="feedback-end">
+                      <label class="field">
+                        <span>Email (optional)</span>
+                        <input type="email" name="email" maxlength="254" autocomplete="email" placeholder="For an answer" aria-describedby="feedback-note" />
+                      </label>
+                      <button type="submit" class="pill primary xl">Send</button>
+                    </div>
+                    <p class="feedback-note" id="feedback-note" role="status"></p>
+                  </form>
+                  <div class="feedback-sent" tabindex="-1" role="group" aria-label="Feedback sent" inert>
+                    <h3 class="type-headline">Thank you</h3>
+                    <p class="feedback-answer"></p>
+                    <button type="button" class="pill xl feedback-again">Send more</button>
+                  </div>
+                </section>
               </div>
               <!--@footer-->
             </section>
