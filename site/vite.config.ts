@@ -36,7 +36,7 @@ function partials(): Plugin {
 }
 
 /** Where the site is published. Link previews need whole addresses. */
-const SITE = "https://hushy-app.github.io/hushy/";
+const SITE = "https://hushy.live/";
 
 /** What apps show for a link to a page: its own title and description, and the picture with its size. */
 function previews(): Plugin {
@@ -106,7 +106,7 @@ function policy(): Plugin {
 
 export default defineConfig({
   root: here("."),
-  base: "/hushy/",
+  base: "/",
   clearScreen: false,
   plugins: [partials(), previews(), policy()],
   server: { port: 1421, strictPort: true },
