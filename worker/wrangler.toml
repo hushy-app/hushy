@@ -11,7 +11,7 @@ compatibility_flags = ["nodejs_compat"] # Buffer, for the attachments
 
 [vars]
 # Only pages from these addresses may read or add to the count in a browser. Separate with commas.
-ALLOWED_ORIGINS = "https://hushy-app.github.io"
+ALLOWED_ORIGINS = "https://hushy.live,https://hushy-app.github.io"
 # The sender of the feedback emails. onboarding@resend.dev works without a domain.
 FEEDBACK_FROM = "Hushy feedback <onboarding@resend.dev>"
 
