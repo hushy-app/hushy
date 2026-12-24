@@ -72,7 +72,7 @@ Record up to 30 seconds. Then play it back as your microphone sent it, or as oth
 
 ### Tray and look
 
-The tray icon shows the state of Hushy: on, muted, bypassed or in error. The window has a dark theme, a light theme and a system theme. High contrast and reduced motion are available. You can use every control with the keyboard.
+The tray icon shows the state of Hushy: on, muted, bypassed or in error. On Windows, right-click the icon to open a small popup with the main controls. On macOS, click the menu bar icon to open the same controls in a native panel. The panel uses Liquid Glass on macOS 26 and later. The window has a dark theme, a light theme and a system theme. High contrast and reduced motion are available. You can use every control with the keyboard.
 
 ## Install
 
