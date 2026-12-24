@@ -261,7 +261,7 @@ fn toggle_popup(app: &AppHandle, cursor: PhysicalPosition<f64>) {
 /// is also in tauri.conf.json). The first two are Tauri's own defaults; the last lets
 /// the pages play the sound of a global hotkey, which no click ever came before.
 #[cfg(windows)]
-pub const BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI,msSmartScreenProtection --autoplay-policy=no-user-gesture-required";
+pub const BROWSER_ARGS: &str = "--disable-features=msWebOOUI,msPdfOOUI --autoplay-policy=no-user-gesture-required";
 
 /// Builds the popup, hidden, with its page loading. Hidden, not closed, when it
 /// loses the focus, so that the next click shows it at once.

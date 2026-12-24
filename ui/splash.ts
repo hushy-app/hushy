@@ -1,12 +1,20 @@
-// The splash: the brand animation (brand/motion, "Wave") over the window each
-// time Hushy opens, which is also what comes before the first-start guide. Dots
-// fly in, stretch into a waveform, fall silent on a flat line, swirl into the
-// mic mesh, and the wordmark pops in. A click or Enter, Space or Esc skips it.
-// Reduce motion shows the finished lockup, fading in and out.
+// The splash: the brand animation (brand/motion, "Wave") over the window the
+// first time Hushy opens after the computer starts, which is also what comes
+// before the first-start guide. Dots fly in, stretch into a waveform, fall
+// silent on a flat line, swirl into the mic mesh, and the wordmark pops in. A
+// click or Enter, Space or Esc skips it. Reduce motion shows the finished
+// lockup, fading in and out.
 import lottie, { type AnimationItem } from "lottie-web/build/player/lottie_light";
 // Drawn in white; app.css paints it in the theme's text color, so it follows the theme live.
 import animationUrl from "./splash/hushy-wave-white.json?url";
 import { reduced } from "./glide";
+
+declare global {
+  interface Window {
+    /** Set before the page loads by src-tauri/src/splash.rs. The browser preview has none, and plays it. */
+    __HUSHY_SPLASH__?: boolean;
+  }
+}
 
 /** How long the finished lockup stays when it does not move, and after the animation ends. */
 const HOLD_MS = 900;
@@ -14,15 +22,21 @@ const AFTER_MS = 250;
 /** Matches `.splash` in app.css. */
 const FADE_MS = 250;
 
-/** Plays the splash over `.window`; the window cannot be reached until it is gone. */
+/**
+ * Plays the splash over `.window`, unless it has played before; the window cannot
+ * be reached until it is gone. It is hidden in the page, so a skipped splash
+ * never shows.
+ */
 export function playSplash() {
   const root = document.getElementById("splash");
   const win = document.querySelector<HTMLElement>(".window");
   // The address can turn it off, as in `/?splash=off`, for the browser stand-in.
-  if (!root || !win || new URLSearchParams(location.search).get("splash") === "off") {
+  const off = window.__HUSHY_SPLASH__ === false || new URLSearchParams(location.search).get("splash") === "off";
+  if (!root || !win || off) {
     root?.remove();
     return;
   }
+  root.hidden = false;
   win.inert = true;
   root.focus({ preventScroll: true });
 
