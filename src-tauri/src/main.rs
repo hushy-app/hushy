@@ -7,6 +7,12 @@ mod hotkeys;
 mod lock;
 mod splash;
 mod tray;
+#[cfg(target_os = "macos")]
+mod tray_macos;
+#[cfg(any(target_os = "macos", test))]
+mod tray_panel;
+#[cfg(not(target_os = "macos"))]
+mod tray_webview;
 
 use std::sync::Mutex;
 use std::sync::mpsc::{Receiver, Sender};
@@ -107,6 +113,8 @@ fn show_changes(app: AppHandle, mut painter: tray::Painter, changes: Receiver<Ch
                 let _ = app.emit_to(EventTarget::WebviewWindow { label }, "state", &latest);
             }
         }
+        #[cfg(target_os = "macos")]
+        tray_macos::refresh(&app);
     }
 }
 
@@ -138,9 +146,10 @@ fn open_window_soon(app: &AppHandle) {
 
 /// From the tray popup. Async, as building a window in a sync command can
 /// deadlock on Windows.
+#[cfg(not(target_os = "macos"))]
 #[tauri::command]
 async fn open_hushy(app: AppHandle) {
-    if let Some(popup) = app.get_webview_window(tray::POPUP) {
+    if let Some(popup) = app.get_webview_window(tray_webview::POPUP) {
         let _ = popup.hide();
     }
     open_window(&app);
@@ -148,6 +157,7 @@ async fn open_hushy(app: AppHandle) {
 
 /// From the tray popup: stops the audio, gives apps their default microphone
 /// back (on `RunEvent::Exit`) and ends Hushy.
+#[cfg(not(target_os = "macos"))]
 #[tauri::command]
 fn quit(app: AppHandle) {
     app.exit(0);
@@ -280,7 +290,10 @@ fn open_project_page() -> Result<(), String> {
 fn open_licenses(app: AppHandle) -> Result<(), String> {
     let path = app
         .path()
-        .resolve("THIRD_PARTY_LICENSES.txt", tauri::path::BaseDirectory::Resource)
+        .resolve(
+            "THIRD_PARTY_LICENSES.txt",
+            tauri::path::BaseDirectory::Resource,
+        )
         .map_err(|error| error.to_string())?;
     // Windows paths from Tauri can carry the `\\?\` prefix, which Explorer does not take.
     let path = path.to_string_lossy();
@@ -421,7 +434,9 @@ fn main() {
             open_project_page,
             open_licenses,
             open_microphone_settings,
+            #[cfg(not(target_os = "macos"))]
             open_hushy,
+            #[cfg(not(target_os = "macos"))]
             quit,
             start_with_computer,
             set_start_with_computer
@@ -463,7 +478,10 @@ mod tests {
     fn a_window_cannot_pick_the_file_a_preset_goes_to_or_comes_from() {
         let path = std::path::PathBuf::from("anywhere.json");
         assert!(!from_window(&Command::ImportPreset(path.clone())));
-        assert!(!from_window(&Command::ExportPreset { id: "1".into(), path }));
+        assert!(!from_window(&Command::ExportPreset {
+            id: "1".into(),
+            path
+        }));
     }
 
     #[test]

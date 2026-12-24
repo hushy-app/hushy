@@ -21,3 +21,66 @@ custom-protocol = ["tauri/custom-protocol"]
 
 [target."cfg(windows)".dependencies]
 windows-registry = "0.6"
+
+# The menu bar panel. The versions Tauri uses, so nothing is built twice.
+[target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
+objc2 = "0.6"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "block2",
+    "objc2-core-foundation",
+    "objc2-quartz-core",
+    "NSAccessibility",
+    "NSAccessibilityConstants",
+    "NSAccessibilityProtocols",
+    "NSAppearance",
+    "NSBezierPath",
+    "NSBox",
+    "NSButton",
+    "NSButtonCell",
+    "NSCell",
+    "NSColor",
+    "NSControl",
+    "NSEvent",
+    "NSFont",
+    "NSFontDescriptor",
+    "NSGlassEffectView",
+    "NSGraphics",
+    "NSImage",
+    "NSImageCell",
+    "NSImageView",
+    "NSLayoutConstraint",
+    "NSPanel",
+    "NSParagraphStyle",
+    "NSResponder",
+    "NSScreen",
+    "NSScrollView",
+    "NSScroller",
+    "NSStatusBarButton",
+    "NSStatusItem",
+    "NSSwitch",
+    "NSText",
+    "NSTextField",
+    "NSTrackingArea",
+    "NSView",
+    "NSVisualEffectView",
+    "NSWindow",
+    "NSWorkspace",
+] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "NSData",
+    "NSDate",
+    "NSDictionary",
+    "NSGeometry",
+    "NSRunLoop",
+    "NSString",
+    "NSTimer",
+    "objc2-core-foundation",
+] }
+objc2-quartz-core = { version = "0.3.2", default-features = false, features = [
+    "std",
+    "objc2-core-foundation",
+    "CALayer",
+] }
