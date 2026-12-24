@@ -5,6 +5,7 @@
 
 mod hotkeys;
 mod lock;
+mod splash;
 mod tray;
 
 use std::sync::Mutex;
@@ -118,7 +119,12 @@ fn open_window(app: &AppHandle) {
         return;
     }
     let config = app.config().app.windows.iter().find(|w| w.label == MAIN);
-    let built = config.map(|config| WebviewWindowBuilder::from_config(app, config)?.build());
+    let built = config.map(|config| {
+        let window = WebviewWindowBuilder::from_config(app, config)?
+            .initialization_script(splash::script(app))
+            .build();
+        window.inspect(|_| splash::opened(app))
+    });
     if let Some(Err(error)) = built {
         eprintln!("could not open the window: {error}");
     }
