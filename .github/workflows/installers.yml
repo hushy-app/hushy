@@ -31,7 +31,7 @@ jobs:
           path: target/release/bundle/nsis/*.exe
 
   macos:
-    runs-on: macos-latest # Apple silicon
+    runs-on: macos-26 # Apple silicon, and the SDK with Liquid Glass
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
