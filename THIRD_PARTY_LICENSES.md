@@ -3415,8 +3415,8 @@ SOFTWARE.
 ### MIT License
 
 Used by:
-- hushy-engine 0.1.0
-- hushy 0.1.0
+- hushy-engine 0.2.0
+- hushy 0.2.0
 - anymap3 1.1.0 (https://github.com/reivilibre/anymap3)
 - block2 0.6.2 (https://github.com/madsmtm/objc2)
 - brotli-decompressor 6.4.2 (https://github.com/dropbox/rust-brotli-decompressor)
