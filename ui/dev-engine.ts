@@ -200,7 +200,7 @@ function start() {
             }, 1500),
           );
         case "plugin:app|version":
-          return "0.1.0";
+          return "0.2.0";
         case "open_licenses":
         case "open_project_page":
           return null;

@@ -92,6 +92,7 @@ jobs:
       id-token: write # for the build attestation
       attestations: write
     steps:
+      - uses: actions/checkout@v7
       - uses: actions/download-artifact@v8
         with: { path: installers, merge-multiple: true }
       # What people check a download against; the README says how.
@@ -100,6 +101,11 @@ jobs:
       - uses: actions/attest-build-provenance@v4
         with:
           subject-path: installers/*
-      - run: gh release create "$GITHUB_REF_NAME" installers/* --repo "$GITHUB_REPOSITORY" --draft --generate-notes
+      # The notes are this version's part of CHANGELOG.md. No such part is a mistake, so it stops here.
+      - name: Draft the release
+        run: |
+          awk -v version="${GITHUB_REF_NAME#v}" '/^## /{ on = ($2 == version); next } on' CHANGELOG.md > notes.md
+          grep -q '[^[:space:]]' notes.md
+          gh release create "$GITHUB_REF_NAME" installers/* --repo "$GITHUB_REPOSITORY" --draft --verify-tag --title "Hushy ${GITHUB_REF_NAME#v}" --notes-file notes.md
         env:
           GH_TOKEN: ${{ github.token }}

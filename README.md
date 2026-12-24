@@ -108,11 +108,11 @@ In each app that must hear Hushy, choose **CABLE Output** (Windows) or **BlackHo
 Each release has a `SHA256SUMS.txt` file. Compare it with the hash of your file.
 
 ```powershell
-Get-FileHash .\Hushy_0.1.0_x64-setup.exe -Algorithm SHA256
+Get-FileHash .\Hushy_0.2.0_x64-setup.exe -Algorithm SHA256
 ```
 
 ```sh
-shasum -a 256 Hushy_0.1.0_aarch64.dmg
+shasum -a 256 Hushy_0.2.0_aarch64.dmg
 ```
 
 Releases that GitHub Actions builds also have a build attestation. Use the [GitHub CLI](https://cli.github.com/) to check it:

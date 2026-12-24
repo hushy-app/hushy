@@ -22,7 +22,7 @@ Output goes to `target/release/bundle/`. The `Installers` workflow (`.github/wor
 
 ## Release files
 
-The `release` job of the `Installers` workflow lists the SHA-256 of each installer in `SHA256SUMS.txt`, adds a build attestation (`gh attestation verify <file> --repo hushy-app/hushy`) and drafts the release with all three. Publish the draft by hand after a look.
+The `release` job of the `Installers` workflow lists the SHA-256 of each installer in `SHA256SUMS.txt`, adds a build attestation (`gh attestation verify <file> --repo hushy-app/hushy`) and drafts the release with all three. The release notes are the part of `CHANGELOG.md` for that version; the job fails if there is none. Publish the draft by hand after a look.
 
 ## Signing
 
